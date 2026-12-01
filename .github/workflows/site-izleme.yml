@@ -1,0 +1,81 @@
+name: Site izleme
+
+# BAM Teknoloji web siteleri her 10 dakikada kontrol edilir.
+# Site erişilemezse veya SSL sertifikasının bitmesine 14 günden az kalırsa
+# "SITE ERİŞİLEMİYOR" başlıklı bir issue açılır (GitHub e-posta ile bildirir).
+# Site düzelince issue otomatik kapanır.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: site-izleme
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Siteleri kontrol et
+        id: check
+        run: |
+          set -u
+          SITES="https://www.bamteknoloji.com/ https://bamteknoloji.online/"
+          PROBLEMS=""
+          for URL in $SITES; do
+            OK=0
+            for i in 1 2 3; do
+              CODE=$(curl -sL -o /tmp/body.html -w '%{http_code}' --max-time 25 -A "BAM-Site-Izleme/1.0" "$URL" || echo 000)
+              if [ "$CODE" = "200" ] && grep -qi "bam" /tmp/body.html; then OK=1; break; fi
+              sleep 20
+            done
+            if [ "$OK" != "1" ]; then
+              PROBLEMS="${PROBLEMS}- ${URL} yanıt vermiyor (HTTP ${CODE}, 3 deneme)\n"
+            fi
+            HOST=$(echo "$URL" | sed -E 's#https?://([^/]+)/?.*#\1#')
+            END=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            if [ -n "$END" ]; then
+              DAYS=$(( ( $(date -d "$END" +%s) - $(date +%s) ) / 86400 ))
+              echo "$HOST SSL kalan gün: $DAYS"
+              if [ "$DAYS" -lt 14 ]; then
+                PROBLEMS="${PROBLEMS}- ${HOST} SSL sertifikasının bitmesine ${DAYS} gün kaldı\n"
+              fi
+            fi
+          done
+          printf "%b" "$PROBLEMS" > /tmp/problems.txt
+          cat /tmp/problems.txt
+          if [ -s /tmp/problems.txt ]; then echo "down=1" >> "$GITHUB_OUTPUT"; else echo "down=0" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Sorun varsa issue aç
+        if: steps.check.outputs.down == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          OPEN=$(gh issue list --state open --search "SITE ERİŞİLEMİYOR in:title" --json number --jq '.[0].number')
+          BODY="$(cat /tmp/problems.txt)
+
+          Zaman (TR): $(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')"
+          if [ -z "$OPEN" ]; then
+            gh issue create --title "SITE ERİŞİLEMİYOR - bamteknoloji.com" --body "$BODY"
+          else
+            gh issue comment "$OPEN" --body "Sorun devam ediyor.
+          $BODY"
+          fi
+
+      - name: Düzeldiyse issue kapat
+        if: steps.check.outputs.down == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for N in $(gh issue list --state open --search "SITE ERİŞİLEMİYOR in:title" --json number --jq '.[].number'); do
+            gh issue close "$N" --comment "Site tekrar erişilebilir: $(TZ=Europe/Istanbul date '+%d.%m.%Y %H:%M')"
+          done
