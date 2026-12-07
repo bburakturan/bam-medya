@@ -1,0 +1,21 @@
+name: Onbellek test (elle)
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: test etiketi
+        default: t1
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://www.bamteknoloji.com/?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/blog?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/iletisim?ct=${{ github.event.inputs.tag }}"; do
+            for i in 1 2 3; do
+              curl -s -o /tmp/b -D /tmp/h -w "ttfb=%{time_starttransfer} " -A "Mozilla/5.0 Chrome/131" "$u"
+              echo "$i $u $(grep -i '^cf-cache-status' /tmp/h | tr -d '\r') challenge=$(grep -c 'One moment' /tmp/b)"
+              sleep 4
+            done
+          done
