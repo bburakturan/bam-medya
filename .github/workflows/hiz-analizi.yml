@@ -1,0 +1,84 @@
+name: Hiz analizi (elle)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Sunucu yanit sureleri ve basliklar
+        run: |
+          set +e
+          UA_CHROME="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          UA_MOBILE="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+          UA_GBOT="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          t() { # $1 label $2 ua $3 url
+            OUT=$(curl -s -o /tmp/b.html -D /tmp/h.txt -A "$2" --compressed --max-time 40 \
+              -w '%{http_code} dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total} size=%{size_download}' "$3")
+            CH=$(grep -c "One moment, please" /tmp/b.html)
+            CACHE=$(grep -iE '^(x-litespeed-cache|x-cache|cf-cache-status|x-proxy-cache|cache-control|server|x-powered-by|x-turbo-charged-by):' /tmp/h.txt | tr -d '\r' | tr '\n' ' ')
+            echo "[$1] $OUT challenge=$CH | $CACHE"
+          }
+          echo "=== Ana sayfa, art arda 6 istek (masaustu) ==="
+          for i in 1 2 3 4 5 6; do t "home-$i" "$UA_CHROME" "https://www.bamteknoloji.com/"; sleep 3; done
+          echo "=== Mobil ==="
+          for i in 1 2 3; do t "mobil-$i" "$UA_MOBILE" "https://www.bamteknoloji.com/"; sleep 3; done
+          echo "=== Googlebot ==="
+          t "googlebot" "$UA_GBOT" "https://www.bamteknoloji.com/"
+          echo "=== Onbellek disi (rastgele parametre) ==="
+          for i in 1 2 3; do t "nocache-$i" "$UA_CHROME" "https://www.bamteknoloji.com/?r=$RANDOM$i"; sleep 3; done
+          echo "=== Diger sayfalar ==="
+          for p in fortigate-satis kurumsal-bakim-anlasmasi microsoft-lisans-satisi blog iletisim; do
+            t "$p-1" "$UA_CHROME" "https://www.bamteknoloji.com/$p"; sleep 2
+            t "$p-2" "$UA_CHROME" "https://www.bamteknoloji.com/$p"; sleep 2
+          done
+          echo "=== bamteknoloji.online (Cloudflare) karsilastirma ==="
+          for i in 1 2 3; do t "online-$i" "$UA_CHROME" "https://bamteknoloji.online/"; sleep 2; done
+          echo "=== Sunucu IP ==="
+          getent hosts www.bamteknoloji.com bamteknoloji.com bamteknoloji.online
+
+      - name: Google PageSpeed (mobil + masaustu, laboratuvar + gercek kullanici)
+        run: |
+          for S in mobile desktop; do
+            curl -s --max-time 120 "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Fwww.bamteknoloji.com%2F&strategy=$S&category=performance" -o /tmp/psi_$S.json
+            python3 - "$S" <<'PY'
+          import json,sys
+          s=sys.argv[1]
+          try:
+              d=json.load(open(f"/tmp/psi_{s}.json"))
+          except Exception as e:
+              print(s,"PSI okunamadi",e); sys.exit()
+          if "error" in d: print(s,"PSI hata:",d["error"].get("message")); sys.exit()
+          lr=d.get("lighthouseResult",{}); a=lr.get("audits",{})
+          score=lr.get("categories",{}).get("performance",{}).get("score")
+          print(f"\n##### {s.upper()} skor={round(score*100) if score is not None else '?'}")
+          for k in ["server-response-time","first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index","interactive"]:
+              if k in a: print(f"  {k}: {a[k].get('displayValue')}")
+          le=a.get("largest-contentful-paint-element",{}).get("details",{})
+          try:
+              items=le["items"][0]["items"] if "items" in le["items"][0] else le["items"]
+              print("  LCP elemani:", items[0].get("node",{}).get("snippet","")[:160])
+          except Exception: pass
+          print("  En buyuk firsatlar:")
+          opps=[(k,v) for k,v in a.items() if v.get("details",{}).get("type")=="opportunity" and (v.get("details",{}).get("overallSavingsMs") or 0)>0]
+          for k,v in sorted(opps,key=lambda x:-x[1]["details"]["overallSavingsMs"])[:8]:
+              print(f"   - {v.get('title')}: ~{round(v['details']['overallSavingsMs'])} ms tasarruf")
+          rb=a.get("render-blocking-resources",{}).get("details",{}).get("items",[])
+          if rb:
+              print("  Render engelleyenler:")
+              for it in rb[:8]: print(f"   - {it.get('url','')[-70:]} ({round(it.get('wastedMs',0))} ms)")
+          for key,label in [("loadingExperience","GERCEK KULLANICI (sayfa)"),("originLoadingExperience","GERCEK KULLANICI (site geneli)")]:
+              le=d.get(key,{})
+              if le.get("metrics"):
+                  print(f"  {label}: genel={le.get('overall_category')}")
+                  for m,v in le["metrics"].items():
+                      print(f"     {m}: p75={v.get('percentile')} ({v.get('category')})")
+              else:
+                  print(f"  {label}: yeterli veri yok")
+          PY
+          done
