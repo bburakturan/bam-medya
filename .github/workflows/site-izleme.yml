@@ -36,6 +36,9 @@ jobs:
               if [ "$CODE" = "200" ] && grep -qi "bam" /tmp/body.html; then OK=1; break; fi
               sleep 20
             done
+            if [ "$OK" = "1" ] && grep -q "One moment, please" /tmp/body.html; then
+              PROBLEMS="${PROBLEMS}- ${URL} gercek sayfa yerine BOT KONTROL sayfasi gosteriyor (Cloudflare onbellegi temizlenmeli)\n"
+            fi
             if [ "$OK" != "1" ]; then
               PROBLEMS="${PROBLEMS}- ${URL} yanıt vermiyor (HTTP ${CODE}, 3 deneme)\n"
             fi
