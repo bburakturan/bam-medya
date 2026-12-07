@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://www.bamteknoloji.com/?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/blog?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/iletisim?ct=${{ github.event.inputs.tag }}"; do
+          for u in "https://www.bamteknoloji.com/iletisim" "https://www.bamteknoloji.com/iletisim?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/"; do
             for i in 1 2 3; do
               curl -s -o /tmp/b -D /tmp/h -w "ttfb=%{time_starttransfer} " -A "Mozilla/5.0 Chrome/131" "$u"
-              echo "$i $u $(grep -i '^cf-cache-status' /tmp/h | tr -d '\r') challenge=$(grep -c 'One moment' /tmp/b)"
+              echo "$i $u size=$(wc -c < /tmp/b) $(grep -iE '^(cf-cache-status|x-bam-kalkan|content-type)' /tmp/h | tr -d '\r') challenge=$(grep -c 'One moment' /tmp/b)"
               sleep 4
             done
           done
