@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          set +e
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131 Safari/537.36"
           chk() { # url expect_text
             C=$(curl -sL -o /tmp/b -w '%{http_code} %{time_starttransfer}' -A "$UA" --compressed --max-time 40 "$1")
