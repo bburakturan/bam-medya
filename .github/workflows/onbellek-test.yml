@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://www.bamteknoloji.com/iletisim" "https://www.bamteknoloji.com/iletisim?ct=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/"; do
+          for u in "https://www.bamteknoloji.com/" "https://www.bamteknoloji.com/?utm_source=test&utm_content=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/fortigate-satis?utm_source=linkedin&utm_content=${{ github.event.inputs.tag }}" "https://www.bamteknoloji.com/blog"; do
             for i in 1 2 3; do
               curl -s -o /tmp/b -D /tmp/h -w "ttfb=%{time_starttransfer} " -A "Mozilla/5.0 Chrome/131" "$u"
               echo "$i $u size=$(wc -c < /tmp/b) $(grep -iE '^(cf-cache-status|x-bam-kalkan|content-type)' /tmp/h | tr -d '\r') challenge=$(grep -c 'One moment' /tmp/b)"
