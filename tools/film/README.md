@@ -20,3 +20,6 @@ Yeni filmler `cizgi.py` ile yapılır; düz/sade stil (f01-f08) artık kullanıl
 ### Süre: yaklaşık 30 saniye
 `calistir(..., ipucu=dict(baslik=[..2 satır..], madde=[3 kısa madde, en fazla ~30 harf], anlatan=(lambda t:govde,w,h,renk,fy,o), dinleyen=(...), renk=duvar))`
 ver: hikâye 1,2 kat yavaşlar, iris geçişi olur, karakterler tahtada üç pratik ipucu yazar. `ipucu` verilince `kapak_ms` = hikâye anı x 1200. Maddeler doğru, kısa ve uygulanabilir olsun.
+
+### SATIŞ ODAKLI (28 Aralık 2026)
+Film satış için yapılır: hikâye müşterinin sorununu komik biçimde gösterir, tahta sahnesi (`ipucu`) BAM'ın bunun için SATTIĞI üç ürün/hizmeti yazar (ör. başlık "Lisansınızı / biz yenileyelim."), kapanışta "Teklif için arayın" düğmesi ve telefon çıkar (motor.CTA). Bayram filminde `import motor;motor.CTA=None`.

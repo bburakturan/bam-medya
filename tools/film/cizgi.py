@@ -291,4 +291,4 @@ def calistir(sahne,e,vurus,ritim=5,efekt=(),anlar=None,ipucu=None,k=None):
             if t-B<.5:iris(c,1500*io((t-B)/.45))
     v=[x*k for x in vurus]+[B+.45,B+.7]
     f=[(x*k,s) for x,s in efekt]+[(A,"vin"),(B+.45,"boing"),(B+.7,"boing")]+[z for a in IA for z in ((B+a,"pop"),(B+a+.35,"tik"))]+[(B+IA[2]+1.6,"boing")]
-    _m.calistir(hepsi,E,v,ritim*k,f,[A*.35,A*.8,A+.2,B+.2,B+.9,B+2.2,B+4.7,B+7.3,B+9.4,E+2.5])
+    _m.calistir(hepsi,E,v,ritim*k,f,[A*.35,A*.8,A+.2,B+.2,B+.9,B+2.2,B+4.7,B+7.3,B+9.4,E+3.4])

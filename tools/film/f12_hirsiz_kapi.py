@@ -51,4 +51,4 @@ def sahne(c,t):
     patla(c,t,7.8,300,1180,330)
     yazilar(c,t,[(.15,["Hırsızda","parola var."]),(2.9,["Ama kapı","onay istiyor."]),(5.6,["Telefon soruyor:","siz misiniz?"]),(7.7,["Değilse","giremez."]),(9.7,["MFA açık mı,","kontrol edin."])],12.2)
 calistir(sahne,12.2,[5.75,7.85],efekt=[(.4,"pop"),(1.0,"pop"),(1.6,"pop"),(2.7,"tik"),(3.0,"boing"),(5.75,"boing"),(7.5,"tik"),(7.85,"boing"),(7.95,"vin"),(8.9,"pop")],anlar=[1.2,2.6,3.2,4.8,6.3,7.4,7.85,8.2,10.5,15],
-    ipucu=dict(baslik=["MFA için","üç kontrol."],madde=["Yönetici hesaplarında açın","Ortak hesapları gözden geçirin","Beklemediğiniz onayı reddedin"],anlatan=(lambda t:g_telefon(),92,260,YESIL,.58,1.0),dinleyen=(lambda t:g_laptop(),118,190,GRI,.60,1.0),renk=(.20,.18,.38)))
+    ipucu=dict(baslik=["Microsoft 365'i", "biz kuralım."],madde=["Microsoft 365 lisansları", "MFA kurulumu", "Kullanıcı ve yetki ayarları"],anlatan=(lambda t:g_telefon(),92,260,YESIL,.58,1.0),dinleyen=(lambda t:g_laptop(),118,190,GRI,.60,1.0),renk=(.20,.18,.38)))

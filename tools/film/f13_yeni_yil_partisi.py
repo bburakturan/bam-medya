@@ -1,4 +1,5 @@
 from cizgi import *
+import motor;motor.CTA=None   # bayramda satış yok
 Y=1420
 def havai(c,t):
     for i,(x,y,t0,k) in enumerate(((250,800,5.0,AM),(800,760,5.45,KR),(530,700,5.95,YESIL),(180,900,6.7,MOR),(900,880,7.1,AM),(420,820,7.8,KR),(760,720,8.3,YESIL))):

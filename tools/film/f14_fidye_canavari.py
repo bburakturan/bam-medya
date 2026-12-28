@@ -47,4 +47,4 @@ def sahne(c,t):
             if 0<u<1:kutu(c,700-400*u-20,940+180*u-150*math.sin(math.pi*u)-20,40,40,8,AM,6)
     yazilar(c,t,[(.15,["Sunucu her gece","yedek alıyor."]),(2.8,["Ama yedek diski","hep takılı."]),(4.5,["Fidye yazılımı","ikisini de kilitler."],104),(8.0,["Bir kopya","dışarıda dursun."],108)],12)
 calistir(sahne,12,[4.35,5.75],efekt=[(2.75,"dus"),(3.9,"boing"),(4.35,"tik"),(4.95,"vin"),(5.75,"boing"),(6.6,"pop"),(8.0,"vin"),(9.1,"tik"),(9.3,"tik"),(9.5,"tik"),(10,"pop"),(10.15,"pop")],anlar=[1.2,3.3,4.2,4.6,5.4,6.0,7.2,8.7,9.4,10.7],
-    ipucu=dict(baslik=["Yedekte","3-2-1 kuralı."],madde=["3 kopya tutun","2 farklı ortamda saklayın","1 kopya ofis dışında olsun"],anlatan=(lambda t:g_bulut(),130,190,BEYAZ,.44,1.0),dinleyen=(lambda t:g_disk(),112,150,GRI,.62,1.0),renk=(.15,.22,.36)))
+    ipucu=dict(baslik=["Yedeğinizi", "biz kuralım."],madde=["Sunucu ve depolama satışı", "Yedekleme kurulumu", "Ofis dışında ikinci kopya"],anlatan=(lambda t:g_bulut(),130,190,BEYAZ,.44,1.0),dinleyen=(lambda t:g_disk(),112,150,GRI,.62,1.0),renk=(.15,.22,.36)))

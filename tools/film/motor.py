@@ -105,6 +105,7 @@ def sunucu(c,t,ad="",canli=1,g=DK):
         for x,o in((92,on),(120,1-on)):circ(c,x,y+30,8,tuple(b+(a-b)*o*canli for a,b in zip(AM,MID)))
     rr(c,-146,-62,292,40,6,MID);orta(c,ad,0,-31,30)
 LOGO=C.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)),"logo_beyaz.png"))
+CTA='Teklif için arayın'   # bayram filmlerinde None
 def bitis(c,t,e):
     """e anında başlayan kapanış kartı; filmin sonu e+4 sn"""
     k=io((t-e)/.75)
@@ -118,9 +119,17 @@ def bitis(c,t,e):
             c.set_source_surface(LOGO,x,y+(lh+30)*(1-p));c.paint();c.restore()
         w=eo((t-e-0.85)/.8)*150
         if w>1:c.rectangle(540-w/2,1060,w,8);c.set_source_rgb(*AM);c.fill()
-        line(c,"Şirketinizin teknoloji tedarikçisi",0,1150,52,(t-e-0.95)/.7,b=False,center=True)
-        line(c,"bamteknoloji.com",0,1300,60,(t-e-1.40)/.7,col=AM,center=True)
-        line(c,"0212 993 14 67",0,1382,52,(t-e-1.52)/.7,b=False,center=True)
+        line(c,"Şirketinizin teknoloji tedarikçisi",0,1140,50,(t-e-0.95)/.7,b=False,center=True)
+        if CTA:
+            q=(t-e-1.35)/.45
+            if q>0:
+                q=max(back(q),.01)*(1+.035*math.sin((t-e)*7)*(q>=1));c.save();c.translate(540,1268);c.scale(q,q)
+                rr(c,-330,-60,660,120,60,AM);orta(c,CTA,0,21,60,DK);c.restore()
+            line(c,"0212 993 14 67",0,1432,88,(t-e-1.6)/.6,center=True)
+            line(c,"bamteknoloji.com",0,1520,54,(t-e-1.75)/.6,col=AM,center=True)
+        else:
+            line(c,"bamteknoloji.com",0,1300,60,(t-e-1.40)/.7,col=AM,center=True)
+            line(c,"0212 993 14 67",0,1382,52,(t-e-1.52)/.7,b=False,center=True)
 def surf():
     s=C.ImageSurface(C.FORMAT_RGB24,W,H);return s,C.Context(s)
 def kare(c,t,sahne,e):
