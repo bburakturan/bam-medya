@@ -17,7 +17,7 @@ def rr(c,x,y,w,h,r,col,a=1):
     for cx,cy,s in((x+w-r,y+r,-90),(x+w-r,y+h-r,0),(x+r,y+h-r,90),(x+r,y+r,180)):
         c.arc(cx,cy,r,math.radians(s),math.radians(s+90))
     c.close_path();c.set_source_rgba(*col,a);c.fill()
-def circ(c,x,y,r,col):c.arc(x,y,r,0,7);c.set_source_rgb(*col);c.fill()
+def circ(c,x,y,r,col):c.new_sub_path();c.arc(x,y,r,0,7);c.set_source_rgb(*col);c.fill()
 SH=[(.86,.45,.33),(.36,.55,.62),(.88,.86,.80),(.45,.52,.42),(.62,.45,.55)]
 HR=[(.13,.10,.09),(.35,.22,.14),(.10,.10,.12),(.55,.38,.22)]
 def monitor(c,on):
@@ -82,7 +82,7 @@ def block(c,t,a,b,rows,size=124,x=90,y=420):
 KR=(.88,.40,.30);GR=(.62,.65,.68)
 def orta(c,s,x,y,z,col=INK,b=True):
     """x'e ortalı yazı"""
-    font(c,z,b);c.move_to(x-c.text_extents(s)[4]/2,y);c.set_source_rgb(*col);c.show_text(s)
+    font(c,z,b);c.move_to(x-c.text_extents(s)[4]/2,y);c.set_source_rgb(*col);c.show_text(s);c.new_path()
 def zemin(c,y=1420):c.rectangle(0,y,W,12);c.set_source_rgb(*MID);c.fill()
 def cizgi(c,pts,w,col,a=1):
     c.set_line_width(w);c.set_line_cap(1);c.set_line_join(1);c.move_to(*pts[0])

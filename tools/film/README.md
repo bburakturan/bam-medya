@@ -7,3 +7,12 @@ Reels filmleri: 1080x1920, 30 fps, antrasit zemin, tek vurgu rengi (sarı), kapa
 - Kural: bir fikir, bir nesne, 3-4 kısa cümle. Yazı x 90-990, y 250-720 arasında; sahne y 720-1550. Yazı ve nesne üst üste gelmez.
 - Yayın sırası: `reels/kuyruk.json`
 - Motor yardımcıları: `orta`, `zemin`, `cizgi`, `buyu`, `kilit`, `onay`, `sunucu`, `at`, `fall`, `eo`, `io`, `back`. Olumsuz durum rengi `KR`, nötr `GR`.
+
+## GEÇERLİ STİL: ÇİZGİ FİLM (28 Aralık 2026'dan itibaren tüm filmler)
+Yeni filmler `cizgi.py` ile yapılır; düz/sade stil (f01-f08) artık kullanılmaz. Örnekler: `f09`-`f16`.
+- Nesneler karakterdir: yüzü, kolu, bacağı, duygusu vardır. `karakter(c,t,govde,w,h,renk,yuz,bak,kol,yuru,ayak,fy,o)`; hazır gövdeler: `g_laptop g_monitor g_telefon g_sunucu g_bulut g_virus g_disk`. Yeni nesne için kendi `g_...` gövdeni yaz.
+- Yüzler: normal mutlu kizgin ezik saskin uykulu sinsi rahat. İnsan: `insan`, `insan2` (yorgun saskin mutlu merak kizgin sinsi).
+- Hareket: `zipla` (düşüp ezilme), `ez` (squash/stretch), `patla`, `konfeti`, `duman`, `yildiz`, `uzuv` (kol/bacak).
+- Mekânlar: `ofis masa sunucu_odasi sokak`. Yazı: `yazilar(c,t,[(an,[satır1,satır2],punto)],e)`; satır en fazla ~18 harf, sahne y 620'nin altında kalır.
+- Hikâye: bir sorun, abartılı komik bir olay, çözüm. Şaka kimseyi küçük düşürmez. Ses: `calistir(..., efekt=[(an,"boing|pop|vin|dus|tik")])`.
+- Bilinen çizgi film karakterleri, marka logoları ve gerçek kişiler çizilmez.

@@ -49,8 +49,8 @@ def zarf(c,t,yuz,bak=(0,0),kol=0,sis=0,yuru=0):
     cizgi(c,[(-w+8,-54-h),(0,-60-h*.80),(w-8,-54-h)],8,CK)
     yy=-60-h*.5
     if yuz=="mutlu":ga,ta,k=1,"gul",0
-    elif yuz=="kizgin":ga,ta,k=0,"dis",.4
-    elif yuz=="ezik":ga,ta,k=0,"zik",-.4
+    elif yuz=="kizgin":ga,ta,k=0,"dis",-.4
+    elif yuz=="ezik":ga,ta,k=0,"zik",.4
     elif yuz=="saskin":ga,ta,k=0,"o",None
     else:ga,ta,k=0,"gul",None
     for s in(-1,1):
@@ -69,8 +69,8 @@ def tablo(c,t,yuz,bak=(0,0),kol=0,yuru=0,verdi=0):
         if i>=verdi:rr(c,-w+34+i*42,-60-h+184-v,30,v,4,k)
     yy=-60-h+48
     if yuz=="mutlu":ga,ta,k=1,"gul",None
-    elif yuz=="kizgin":ga,ta,k=0,"dis",.4
-    elif yuz=="ezik":ga,ta,k=0,"zik",-.4
+    elif yuz=="kizgin":ga,ta,k=0,"dis",-.4
+    elif yuz=="ezik":ga,ta,k=0,"zik",.4
     elif yuz=="saskin":ga,ta,k=0,"o",None
     else:ga,ta,k=0,"tebessum",None
     for s in(-1,1):
@@ -86,7 +86,7 @@ def insan(c,t,yuz,bak=(0,0),el=0,yay=0):
     c.new_sub_path();c.move_to(-108,-40);c.curve_to(-116,70,-70,118,0,118);c.curve_to(70,118,116,70,108,-40);c.curve_to(100,-130,-100,-130,-108,-40);c.close_path();fs(c,TEN,9)
     y=-yay*26
     c.move_to(-118,-22);c.curve_to(-140,-120+y,-90,-172+y,-20,-160+y);c.curve_to(0,-200+y,60,-190+y,50,-158+y);c.curve_to(120,-150+y,136,-90+y,116,-22);c.curve_to(96,-60,70,-78,20,-70);c.curve_to(-30,-62,-80,-74,-118,-22);c.close_path();fs(c,SAC,9)
-    k={"yorgun":(.4,-.3,"zik"),"saskin":(0,-.12,"o"),"mutlu":(1,-.22,"gul"),"merak":(0,.0,"tebessum")}[yuz]
+    k={"yorgun":(.4,.3,"zik"),"saskin":(0,.12,"o"),"mutlu":(1,.12,"gul"),"merak":(0,.0,"tebessum"),"kizgin":(.2,-.35,"dis"),"sinsi":(.4,-.35,"gul")}[yuz]
     for s in(-1,1):
         goz(c,s*44,4,29,*bak,kapak=k[0]);kas(c,s*46,-44-(14 if yuz in('saskin','mutlu') else 0),25,k[1],s,SAC)
     c.new_sub_path();c.arc(0,34,13,.3,math.pi-.3);c.set_source_rgb(*CK);c.set_line_width(8);c.stroke()
@@ -123,3 +123,117 @@ def duman(c,x,y,r,a=1):
     for dx,dy,k in((-.6,.1,.7),(.6,.1,.7),(0,-.35,.85)):elips(c,x+dx*r,y+dy*r,r*k,r*k,BEYAZ,6)
     for dx,dy,k in((-.6,.1,.7),(.6,.1,.7),(0,-.35,.85)):circ(c,x+dx*r,y+dy*r,r*k-3,BEYAZ)
     c.pop_group_to_source();c.paint_with_alpha(a)
+
+# ---------- genel karakter sistemi: her nesneye yüz, kol, bacak ----------
+MOR=(.55,.40,.75);GOK=(.36,.62,.88);GRI=(.66,.70,.75);KOYUG=(.27,.31,.37);TURUNCU=(.95,.56,.25)
+def yuz(c,x,y,o,tur,bak=(0,0),t=0):
+    """tur: normal mutlu kizgin ezik saskin uykulu sinsi rahat"""
+    c.save();c.translate(x,y);c.scale(o,o)
+    kap,k,ag={"normal":(0,None,"gul"),"mutlu":(1,None,"gul"),"kizgin":(0,-.4,"dis"),"ezik":(0,.4,"zik"),"saskin":(0,None,"o"),"uykulu":(.75,.15,"tebessum"),"sinsi":(.45,-.45,"gul"),"rahat":(0,None,"tebessum")}[tur]
+    if (t*.37)%1>.965 and kap==0:kap=1
+    for s in(-1,1):
+        goz(c,s*36,0,23,*bak,kapak=kap)
+        if k is not None:kas(c,s*38,-37,21,k,s)
+    agiz(c,0,46,25,ag);c.restore()
+def el(c,x,y,r=16,col=BEYAZ):circ(c,x,y,r+5,CK);circ(c,x,y,r,col)
+def karakter(c,t,govde,w,h,renk,tur,bak=(0,0),kol=(0,0),yuru=0,ayak=KR,fy=.55,o=1,fx=0,bacak=1,ust=None):
+    """ayak noktası 0,0. govde(c,w,h): y -h..0 arası gövdeyi çizer. kol: (sol,sağ) -1 aşağı .. 1 yukarı, None: kol yok"""
+    b=60 if bacak else 0
+    if bacak:
+        for s in(-1,1):
+            a=math.sin(yuru+(0 if s<0 else math.pi));d=a*20;q=max(0,math.cos(yuru+(0 if s<0 else math.pi)))*16 if yuru else 0
+            uzuv(c,(s*w*.4,-64),(s*w*.46,-36),(s*w*.44+d,-12-q),14,renk);elips(c,s*w*.44+d+s*9,-10-q,27,14,ayak,7)
+    for s,k in((-1,kol[0]),(1,kol[1])):
+        if k is None:continue
+        y=-b-h*.5;hx=s*(w+46-6*abs(k));hy=y+52-122*k
+        uzuv(c,(s*(w-8),y),(s*(w+44),y+22-44*k),(hx,hy),14,renk);el(c,hx,hy,14)
+    c.save();c.translate(0,-b);govde(c,w,h);c.restore()
+    yuz(c,fx,-b-h*fy,o,tur,bak,t)
+    if ust:c.save();c.translate(0,-b-h);ust(c);c.restore()
+def g_kutu(renk,r=20):return lambda c,w,h:kutu(c,-w,-h,2*w,h,r,renk)
+def g_laptop(ek=GOK):
+    def f(c,w,h):kutu(c,-w,-h,2*w,h-14,18,KOYUG);kutu(c,-w+16,-h+16,2*w-32,h-46,10,ek,5);kutu(c,-w-26,-24,2*w+52,26,12,GRI)
+    return f
+def g_monitor(ek=GOK):
+    def f(c,w,h):kutu(c,-20,-50,40,46,4,GRI);kutu(c,-70,-16,140,18,8,GRI);kutu(c,-w,-h,2*w,h-44,18,KOYUG);kutu(c,-w+15,-h+15,2*w-30,h-74,10,ek,5)
+    return f
+def g_telefon(ek=YESIL):
+    def f(c,w,h):kutu(c,-w,-h,2*w,h,26,KOYUG);kutu(c,-w+13,-h+16,2*w-26,h-32,16,ek,5)
+    return f
+def g_sunucu(renk,t,canli=1,ad=""):
+    def f(c,w,h):
+        kutu(c,-w,-h,2*w,h,16,renk)
+        for i in range(3):
+            y=-h*.36+i*h*.11;kutu(c,-w+18,y,2*w-36,h*.085,6,KOYUG,5)
+            for j in range(3):circ(c,w-40-j*22,y+h*.042,6,AM if canli and math.sin(t*(6+i)+j*2)>0 else MID)
+        if ad:kutu(c,-52,-h+14,104,38,10,BEYAZ,5);orta(c,ad,0,-h+43,28,CK)
+    return f
+def g_bulut(renk=BEYAZ):
+    def f(c,w,h):
+        P=[(-w*.62,-h*.34,h*.33),(w*.62,-h*.34,h*.33),(-w*.2,-h*.62,h*.40),(w*.32,-h*.56,h*.34),(0,-h*.3,h*.33)]
+        for x,y,r in P:circ(c,x,y,r+8,CK)
+        for x,y,r in P:circ(c,x,y,r,renk)
+    return f
+def g_virus(renk,t,n=11):
+    def f(c,w,h):
+        for i in range(n):
+            a=i*2*math.pi/n+.12*math.sin(t*6+i);x,y=math.cos(a)*w*1.22,-h/2+math.sin(a)*h*.61
+            cizgi(c,[(math.cos(a)*w*.8,-h/2+math.sin(a)*h*.4),(x,y)],20,CK);cizgi(c,[(math.cos(a)*w*.8,-h/2+math.sin(a)*h*.4),(x,y)],9,renk);circ(c,x,y,15,CK);circ(c,x,y,9,renk)
+        elips(c,0,-h/2,w,h/2,renk,8)
+    return f
+def g_disk():
+    def f(c,w,h):kutu(c,-w,-h,2*w,h,22,GRI);circ(c,w-26,-22,9,AM)
+    return f
+def biyik(c,x,y,o,col=SAC):
+    c.save();c.translate(x,y);c.scale(o,o)
+    for s in(-1,1):
+        c.move_to(0,-6);c.curve_to(s*20,-26,s*52,-14,s*64,-22);c.curve_to(s*58,14,s*18,20,0,6);c.close_path();fs(c,col,5)
+    c.restore()
+def gozluk(c,x,y,o,cam=(.12,.14,.18)):
+    c.save();c.translate(x,y);c.scale(o,o);cizgi(c,[(-74,-4),(74,-4)],9,CK)
+    for s in(-1,1):kutu(c,s*37-32,-22,64,46,18,cam,7);cizgi(c,[(s*37-12,-8),(s*37+2,-14)],6,BEYAZ)
+    c.restore()
+def parti(c,x=0,y=0,k=AM):
+    c.save();c.translate(x,y);c.move_to(-38,6);c.line_to(0,-88);c.line_to(38,6);c.close_path();fs(c,k,7);cizgi(c,[(-24,-26),(18,-40)],8,KR);circ(c,0,-90,17,CK);circ(c,0,-90,12,BEYAZ);c.restore()
+def zipla(t,t0,sure=.45,yuk=700):
+    """yukarıdan düşer, ezilir, toparlanır -> (dy, sx, sy); t0 yere değme anı"""
+    u=t-t0
+    if u<0:v=min(1,-u/sure);return -yuk*v*v,.92,1.1
+    e=math.exp(-7*u)*math.cos(20*u);return 0,1+.32*e,1-.30*e
+def konfeti(c,t,t0,n=46):
+    for i in range(n):
+        q=t-t0-(i%6)*.05
+        if q>0:
+            x=(i*197)%1080+30*math.sin(q*5+i);y=1330-1400*q+650*q*q+(i*53)%200
+            if y<520 and x<930 or y>1960:continue
+            c.save();c.translate(x,y);c.rotate(q*6+i);rr(c,-11,-6,22,12,3,(AM,KR,YESIL,BEYAZ)[i%4]);c.restore()
+def patla(c,t,t0,x,y,R=300,n=10):
+    v=(t-t0)/.5
+    if 0<v<1:
+        for i in range(n):
+            a=i*2*math.pi/n+.2;q=R*.45+R*.7*eo(v);yildiz(c,x+q*math.cos(a),y+q*.8*math.sin(a),30*(1-v)+6,(AM,KR,YESIL)[i%3],a+v*4)
+def yazilar(c,t,L,e):
+    """L: [(an,[satır1,satır2],punto?)]; ilk satır beyaz, son satır sarı"""
+    for i,x in enumerate(L):
+        b=L[i+1][0]-.1 if i+1<len(L) else e+3;s=x[1]
+        block(c,t,x[0],b,[(z,AM if j==len(s)-1 else BEYAZ) for j,z in enumerate(s)],x[2] if len(x)>2 else 112,y=350)
+def sunucu_odasi(c,t):
+    c.set_source_rgb(.15,.22,.36);c.paint()
+    for x in(40,250,640,850):
+        kutu(c,x,700,190,720,10,(.11,.16,.27),9)
+        for i in range(9):
+            rr(c,x+20,724+i*76,150,50,6,(.17,.24,.38));circ(c,x+140,749+i*76,6,YESIL if math.sin(t*(3+i%3)+x+i)>0 else MID)
+    c.rectangle(-20,1420,1120,600);fs(c,(.32,.40,.54),10)
+    for k in range(5):cizgi(c,[(540+(k-2)*180,1425),(540+(k-2)*420,1920)],6,(.25,.32,.45))
+def sokak(c,t):
+    """gece, bina önü"""
+    c.set_source_rgb(.13,.17,.33);c.paint();circ(c,900,740,70,(.98,.93,.75));circ(c,875,722,60,(.13,.17,.33))
+    for i in range(26):circ(c,(i*173)%1080,560+(i*97)%420,2+i%3*(.6+.4*math.sin(t*3+i)),BEYAZ)
+    c.rectangle(-20,1420,1120,600);fs(c,(.27,.30,.42),10);c.rectangle(-20,1500,1120,20);c.set_source_rgb(.22,.25,.36);c.fill()
+def insan2(c,t,tur,bak=(0,0),el_=0,yay=0,gomlek=GOK,sac=(.42,.20,.10),kiz=1):
+    """ikinci kişi (uzun saçlı, renk değişir)"""
+    if kiz:
+        c.move_to(-122,-20);c.curve_to(-170,120,-150,200,-118,214);c.line_to(118,214);c.curve_to(150,200,170,120,122,-20);c.close_path();fs(c,sac,9)
+    g=globals();eski=(g["KR"],g["SAC"]);g["KR"],g["SAC"]=gomlek,sac
+    try:insan(c,t,tur,bak,el_,yay)
+    finally:g["KR"],g["SAC"]=eski
