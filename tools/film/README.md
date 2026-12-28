@@ -6,3 +6,4 @@ Reels filmleri: 1080x1920, 30 fps, antrasit zemin, tek vurgu rengi (sarı), kapa
 - Gerekli: `pip install --break-system-packages cairocffi`
 - Kural: bir fikir, bir nesne, 3-4 kısa cümle. Yazı x 90-990, y 250-720 arasında; sahne y 720-1550. Yazı ve nesne üst üste gelmez.
 - Yayın sırası: `reels/kuyruk.json`
+- Motor yardımcıları: `orta`, `zemin`, `cizgi`, `buyu`, `kilit`, `onay`, `sunucu`, `at`, `fall`, `eo`, `io`, `back`. Olumsuz durum rengi `KR`, nötr `GR`.

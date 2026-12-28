@@ -79,6 +79,31 @@ def line(c,txt,x,y,size,p,out=0,col=INK,b=True,center=False):
 def block(c,t,a,b,rows,size=124,x=90,y=420):
     for i,(s,col) in enumerate(rows):
         line(c,s,x,y+i*size*1.12,size,(t-a-i*.11)/.6,(t-b+.3-i*.04)/.28,col)
+KR=(.88,.40,.30);GR=(.62,.65,.68)
+def orta(c,s,x,y,z,col=INK,b=True):
+    """x'e ortalı yazı"""
+    font(c,z,b);c.move_to(x-c.text_extents(s)[4]/2,y);c.set_source_rgb(*col);c.show_text(s)
+def zemin(c,y=1420):c.rectangle(0,y,W,12);c.set_source_rgb(*MID);c.fill()
+def cizgi(c,pts,w,col,a=1):
+    c.set_line_width(w);c.set_line_cap(1);c.set_line_join(1);c.move_to(*pts[0])
+    for p in pts[1:]:c.line_to(*p)
+    c.set_source_rgba(*col,a);c.stroke()
+def buyu(c,x,y,k,f,*a):
+    """k: 0..1 yaylanarak belirir"""
+    if k<=0:return
+    k=max(back(k),.01);c.save();c.translate(x,y);c.scale(k,k);f(c,*a);c.restore()
+def kilit(c,col=KR):
+    circ(c,0,0,62,col);c.set_line_width(12);c.new_sub_path();c.arc(0,-14,17,math.pi,0);c.set_source_rgb(*INK);c.stroke();rr(c,-28,-14,56,42,8,INK)
+def onay(c,col=AM):
+    circ(c,0,0,62,col);cizgi(c,[(-25,2),(-6,22),(27,-20)],14,DK)
+def sunucu(c,t,ad="",canli=1,g=DK):
+    rr(c,-170,-560,340,560,16,g)
+    for i in range(6):
+        y=-530+i*76;rr(c,-146,y,292,60,8,(.23,.25,.275))
+        for j in range(5):rr(c,-128+j*26,y+18,16,24,3,MID)
+        on=.5+.5*math.sin(t*(5+i)+i*2)
+        for x,o in((92,on),(120,1-on)):circ(c,x,y+30,8,tuple(b+(a-b)*o*canli for a,b in zip(AM,MID)))
+    rr(c,-146,-62,292,40,6,MID);orta(c,ad,0,-31,30)
 LOGO=C.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)),"logo_beyaz.png"))
 def bitis(c,t,e):
     """e anında başlayan kapanış kartı; filmin sonu e+4 sn"""
