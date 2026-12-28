@@ -38,4 +38,5 @@ def sahne(c,t):
         kutu(c,-100,-46,200,92,40,BEYAZ);yuz(c,0,-14,.62,"mutlu" if t>9.6 else "normal",(.6,.5),t);c.restore()
     if t>9.7:konfeti(c,t,9.7)
     yazilar(c,t,[(.15,["Yeni çalışanın","ilk günü."]),(2.4,["Masada bir tek","örümcek var."]),(4.7,["Bilgisayar, ekran,","telefon, internet."],104),(9.4,["Masa","ilk güne hazır."])],12)
-calistir(sahne,12,[5.0,6.2,7.2],efekt=[(1.7,"dus"),(4.5,"vin"),(5.0,"boing"),(6.2,"boing"),(7.2,"boing"),(7.9,"pop"),(9.7,"pop"),(9.9,"pop")],anlar=[1,3,3.9,5.1,6,6.35,7.5,8.7,10.4,15])
+calistir(sahne,12,[5.0,6.2,7.2],efekt=[(1.7,"dus"),(4.5,"vin"),(5.0,"boing"),(6.2,"boing"),(7.2,"boing"),(7.9,"pop"),(9.7,"pop"),(9.9,"pop")],anlar=[1,3,3.9,5.1,6,6.35,7.5,8.7,10.4,15],
+    ipucu=dict(baslik=["İşe başlamadan","üç hazırlık."],madde=["Cihazı bir hafta önce isteyin","E-posta ve lisansı açın","Kurulumu önceden bitirin"],anlatan=(lambda t:g_monitor(),130,240,GRI,.62,1.0),dinleyen=(lambda t:g_telefon(),78,210,GRI,.58,1.0),renk=(.16,.33,.38)))

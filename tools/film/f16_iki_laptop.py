@@ -50,4 +50,5 @@ def sahne(c,t):
                 u=(t*1.6+d*.5)%1;c.save();c.translate(x-170+d*340,1060+u*110);c.move_to(0,-20);c.curve_to(20,8,14,24,0,24);c.curve_to(-14,24,-20,8,0,-20);fs(c,(.55,.8,.95),6);c.restore()
     patla(c,t,8.32,795,1300,260)
     yazilar(c,t,[(.15,["İki teklif,","aynı model adı."]),(2.8,["Ama içleri","farklı."]),(5.0,["Aynı işi","kaldırabilir mi?"]),(8.3,["Teklifte parça","numarası isteyin."])],11.6)
-calistir(sahne,11.6,[5.35,8.32],efekt=[(.5,"boing"),(.85,"boing"),(2.9,"pop"),(3.15,"pop"),(3.7,"pop"),(3.95,"pop"),(5.45,"boing"),(5.6,"dus"),(6.6,"dus"),(8.3,"boing"),(9.0,"tik")],anlar=[.6,1.8,3.3,4.6,5.3,6.2,7.6,8.5,10,15])
+calistir(sahne,11.6,[5.35,8.32],efekt=[(.5,"boing"),(.85,"boing"),(2.9,"pop"),(3.15,"pop"),(3.7,"pop"),(3.95,"pop"),(5.45,"boing"),(5.6,"dus"),(6.6,"dus"),(8.3,"boing"),(9.0,"tik")],anlar=[.6,1.8,3.3,4.6,5.3,6.2,7.6,8.5,10,15],
+    ipucu=dict(baslik=["Teklifte","üç şeyi sorun."],madde=["Üretici parça numarası","RAM ve SSD kapasitesi","Garanti süresi ve türü"],anlatan=(lambda t:g_laptop((.40,.66,.92)),128,215,GRI,.60,1.0),dinleyen=(lambda t:g_laptop((.40,.66,.92)),118,190,GRI,.60,1.0),renk=(.42,.24,.34)))

@@ -47,4 +47,5 @@ def sahne(c,t):
         ez(c,560,1500,1/e,e,.05*math.sin(t*2),eski,t,"rahat",(0,0),(.3,.75),1)
         c.save();c.translate(742,1130);kutu(c,-30,-10,60,86,12,TURUNCU,7);cizgi(c,[(8,-10),(26,-60)],9,KR);c.restore()
     yazilar(c,t,[(.15,["Windows Server","2016 iş başında."],108),(3.6,["12 Ocak'ta","desteği bitiyor."]),(5.6,["Ücretsiz güvenlik","güncellemesi yok."],104),(7.6,["Yerine","yenisi geçsin."]),(10.4,["O da","emekli olsun."])],13)
-calistir(sahne,13,[3.7],efekt=[(.55,"dus"),(1.1,"boing"),(1.3,"dus"),(1.85,"boing"),(2.6,"boing"),(3.7,"boing"),(7.5,"vin"),(8.3,"pop"),(10.3,"pop")],anlar=[.8,1.95,3.75,5,6.6,8.4,9.3,10.8,12,16])
+calistir(sahne,13,[3.7],efekt=[(.55,"dus"),(1.1,"boing"),(1.3,"dus"),(1.85,"boing"),(2.6,"boing"),(3.7,"boing"),(7.5,"vin"),(8.3,"pop"),(10.3,"pop")],anlar=[.8,1.95,3.75,5,6.6,8.4,9.3,10.8,12,16],
+    ipucu=dict(baslik=["Geçişten önce","üç adım."],madde=["Sunucudaki işleri listeleyin","Uygulama uyumunu sorun","Yedeği alın ve deneyin"],anlatan=(lambda t:g_sunucu(YESIL,t,1,""),104,290,YESIL,.70,1.0),dinleyen=(lambda t:g_laptop(),118,190,GRI,.60,1.0),renk=(.15,.22,.36)))

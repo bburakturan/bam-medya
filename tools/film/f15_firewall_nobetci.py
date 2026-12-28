@@ -53,4 +53,5 @@ def sahne(c,t):
     tit=math.sin(t*50)*5 if 7.7<t<ny else 0
     c.save();c.translate(890+tit,Y);laptop(c,t,kt);c.restore()
     yazilar(c,t,[(.15,["Firewall","kapıda nöbette."]),(4.6,["Lisansın","süresi doldu."]),(6.1,["Bıyıklı virüsü","tanımıyor."]),(9.3,["Yenileyin,","gözü açılsın."])],12.6)
-calistir(sahne,12.6,[4.6,9.6],efekt=[(1.3,"boing"),(1.45,"dus"),(2.5,"boing"),(2.65,"dus"),(3.7,"boing"),(3.85,"dus"),(4.6,"tik"),(5.7,"pop"),(7.0,"pop"),(7.7,"tik"),(9.6,"boing"),(10.65,"boing"),(10.8,"dus"),(11.25,"boing"),(11.4,"dus")],anlar=[.9,1.5,2.2,4.9,6.5,7.6,8.6,9.8,10.9,12.2])
+calistir(sahne,12.6,[4.6,9.6],efekt=[(1.3,"boing"),(1.45,"dus"),(2.5,"boing"),(2.65,"dus"),(3.7,"boing"),(3.85,"dus"),(4.6,"tik"),(5.7,"pop"),(7.0,"pop"),(7.7,"tik"),(9.6,"boing"),(10.65,"boing"),(10.8,"dus"),(11.25,"boing"),(11.4,"dus")],anlar=[.9,1.5,2.2,4.9,6.5,7.6,8.6,9.8,10.9,12.2],
+    ipucu=dict(baslik=["Lisans bitmeden","üç adım."],madde=["Bitiş tarihini takvime yazın","Teklifi bir ay önce isteyin","Güncellemeyi kontrol edin"],anlatan=(lambda t:g_tugla,112,300,TURUNCU,.68,1.0),dinleyen=(lambda t:g_laptop(),118,190,GRI,.60,1.0),renk=(.15,.22,.36)))

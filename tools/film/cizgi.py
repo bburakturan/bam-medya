@@ -237,3 +237,58 @@ def insan2(c,t,tur,bak=(0,0),el_=0,yay=0,gomlek=GOK,sac=(.42,.20,.10),kiz=1):
     g=globals();eski=(g["KR"],g["SAC"]);g["KR"],g["SAC"]=gomlek,sac
     try:insan(c,t,tur,bak,el_,yay)
     finally:g["KR"],g["SAC"]=eski
+
+# ---------- uzun film: hikâye + tahta sahnesi (yaklaşık 30 sn) ----------
+import motor as _m
+def iris(c,r,x=540,y=1150):
+    """çizgi film geçişi: siyah perdede r yarıçaplı delik"""
+    if r>1900:return
+    c.save();c.set_fill_rule(C.FILL_RULE_EVEN_ODD);c.rectangle(0,0,W,H)
+    if r>1:c.new_sub_path();c.arc(x,y,r,0,2*math.pi)
+    c.set_source_rgb(*CK);c.fill();c.restore()
+IA=[1.6,4.2,6.8];IS=10.6      # maddelerin çıkış anları, sahne süresi
+def tahta(c,t,ip):
+    """ip: dict(baslik=[s1,s2], madde=[3 satır], anlatan=(govde(t),w,h,renk,fy,o), dinleyen=aynı, renk=duvar)"""
+    c.set_source_rgb(*ip.get("renk",DUVAR));c.paint()
+    c.rectangle(-20,1440,1120,600);fs(c,AHSAP,10)
+    for k in range(4):cizgi(c,[(60+k*270,1560+k%2*90),(230+k*270,1560+k%2*90)],6,(.62,.39,.23))
+    kutu(c,70,580,940,480,18,(.72,.47,.29),10);kutu(c,98,608,884,424,10,(.13,.27,.23),7)
+    n=sum(t>a for a in IA)
+    for i,(a,s) in enumerate(zip(IA,ip["madde"])):
+        u=(t-a)/.3
+        if u<=0:continue
+        y=690+i*132;q=max(back(u),.01)
+        c.save();c.translate(172,y);c.scale(.62*q,.62*q);onay(c);c.restore()
+        # tebeşir gibi soldan sağa yazılır
+        z=50
+        font(c,z)
+        while c.text_extents(s)[4]>700:z-=2;font(c,z)
+        c.save();c.rectangle(230,y-60,740*cl((t-a-.1)/.7),120);c.clip();c.move_to(238,y+17);c.set_source_rgb(*BEYAZ);c.show_text(s);c.new_path();c.restore()
+    son=t>IA[2]+1.6
+    yaz=any(0<t-a<.9 for a in IA)
+    for j,(kim,x) in enumerate(((ip["anlatan"],300),(ip["dinleyen"],800))):
+        g,w,h,renk,fy,o=kim
+        dy,sx,sy=zipla(t,.45+j*.25,yuk=900)
+        vur=max([0]+[math.exp(-6*(t-a))*abs(math.sin(9*(t-a))) for a in IA if t>a])
+        z=(abs(math.sin((t-IA[2]-1.6)*7+j))*46 if son else vur*34)
+        if j==0:
+            tur="mutlu" if son else "normal";bak=(.6,-.8) if yaz else (.8,0);kol=(-.1,1) if yaz or son else (.0,.35+.25*math.sin(t*5))
+            if son:kol=(1,1)
+        else:
+            tur="mutlu" if son else "saskin" if any(0<t-a<.8 for a in IA) else "normal";bak=(-.3,-.9);kol=(1,1) if son else (0,0)
+        ez(c,x,1500+dy-z,sx,sy,0,karakter,t,g(t),w,h,renk,tur,bak,kol,0,(KR,AM)[j],fy,o)
+    block(c,t,.1,60,[(ip["baslik"][0],BEYAZ),(ip["baslik"][1],AM)],112,y=350)
+def calistir(sahne,e,vurus,ritim=5,efekt=(),anlar=None,ipucu=None,k=None):
+    """ipucu verilirse: hikâye k kat yavaşlar, ardından tahta sahnesi gelir"""
+    if not ipucu:return _m.calistir(sahne,e,vurus,ritim,efekt,anlar)
+    k=k or 1.2;A=e*k;B=A+.5;E=B+IS
+    def hepsi(c,t):
+        if t<B:
+            c.save();sahne(c,t/k);c.restore()
+            if t>A:iris(c,1500*(1-io((t-A)/.42)))
+        else:
+            tahta(c,t-B,ipucu)
+            if t-B<.5:iris(c,1500*io((t-B)/.45))
+    v=[x*k for x in vurus]+[B+.45,B+.7]
+    f=[(x*k,s) for x,s in efekt]+[(A,"vin"),(B+.45,"boing"),(B+.7,"boing")]+[z for a in IA for z in ((B+a,"pop"),(B+a+.35,"tik"))]+[(B+IA[2]+1.6,"boing")]
+    _m.calistir(hepsi,E,v,ritim*k,f,[A*.35,A*.8,A+.2,B+.2,B+.9,B+2.2,B+4.7,B+7.3,B+9.4,E+2.5])

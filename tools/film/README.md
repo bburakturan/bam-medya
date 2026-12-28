@@ -16,3 +16,7 @@ Yeni filmler `cizgi.py` ile yapılır; düz/sade stil (f01-f08) artık kullanıl
 - Mekânlar: `ofis masa sunucu_odasi sokak`. Yazı: `yazilar(c,t,[(an,[satır1,satır2],punto)],e)`; satır en fazla ~18 harf, sahne y 620'nin altında kalır.
 - Hikâye: bir sorun, abartılı komik bir olay, çözüm. Şaka kimseyi küçük düşürmez. Ses: `calistir(..., efekt=[(an,"boing|pop|vin|dus|tik")])`.
 - Bilinen çizgi film karakterleri, marka logoları ve gerçek kişiler çizilmez.
+
+### Süre: yaklaşık 30 saniye
+`calistir(..., ipucu=dict(baslik=[..2 satır..], madde=[3 kısa madde, en fazla ~30 harf], anlatan=(lambda t:govde,w,h,renk,fy,o), dinleyen=(...), renk=duvar))`
+ver: hikâye 1,2 kat yavaşlar, iris geçişi olur, karakterler tahtada üç pratik ipucu yazar. `ipucu` verilince `kapak_ms` = hikâye anı x 1200. Maddeler doğru, kısa ve uygulanabilir olsun.

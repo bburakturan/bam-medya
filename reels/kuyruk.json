@@ -10,41 +10,41 @@
   "tarih": "2026-12-29",
   "dosya": "film-10-ilk-gun.mp4",
   "konu": "Yeni çalışanın masasını hazırlamak",
-  "kapak_ms": 8600,
+  "kapak_ms": 10320,
   "aciklama": "Yeni çalışanın ilk günü bilgisayar beklemekle geçmesin. Bilgisayar, monitör, lisans, ağ ve telefon aynı listede toplandığında masa pazartesi sabahına hazır oluyor. Bir kişi için de, bütün ofis için de tedariki birlikte planlıyoruz.\n\nDetaylar profildeki linkte.\n\n#kurumsalbilgisayar #itsatınalma"
  },
  {
   "tarih": "2026-12-30",
   "dosya": "film-11-emekli-sunucu.mp4",
   "konu": "Windows Server 2016 desteğinin bitişi",
-  "kapak_ms": 11400,
+  "kapak_ms": 13680,
   "aciklama": "Windows Server 2016 için genişletilmiş destek 12 Ocak 2027'de bitiyor. Sunucu çalışmaya devam eder, ancak bu tarihten sonra güvenlik güncellemeleri yalnızca ücretli ESU programıyla alınabiliyor. Geçişte önce sunucuda hangi uygulamaların çalıştığını listelemek işi kolaylaştırıyor.\n\nDetaylar profildeki linkte.\n\n#windowsserver #sunucu"
  },
  {
   "dosya": "film-12-hirsiz-kapi.mp4",
   "konu": "Çok faktörlü doğrulama (MFA)",
-  "kapak_ms": 6800,
+  "kapak_ms": 8160,
   "aciklama": "Ele geçirilen bir parola, çok faktörlü doğrulama kapalıysa şirket e-postasını açmaya yetebiliyor. İkinci onay açık olduğunda giriş isteği kullanıcının telefonuna düşüyor ve oradan reddedilebiliyor. Microsoft 365'te hangi hesaplarda kapalı kaldığını yönetim merkezinden kontrol ediyoruz.\n\nDetaylar profildeki linkte.\n\n#microsoft365 #mfa",
   "tarih": "2026-12-31"
  },
  {
   "dosya": "film-13-yeni-yil-partisi.mp4",
   "konu": "Yeni yıl kutlaması",
-  "kapak_ms": 6500,
+  "kapak_ms": 7800,
   "aciklama": "Yeni yılınız kutlu olsun. 2027'nin size, ekibinize ve işinize sağlık ve huzur getirmesini dileriz.\n\nBAM Teknoloji",
   "tarih": "2027-01-01"
  },
  {
   "dosya": "film-14-fidye-canavari.mp4",
   "konu": "Sunucuya sürekli bağlı yedek diski",
-  "kapak_ms": 7100,
+  "kapak_ms": 8520,
   "aciklama": "Sunucuya sürekli bağlı duran bir yedek diski, disk arızasına karşı işe yarar. Fidye yazılımında ise sunucuyla birlikte şifrelenebilir. Yedekleme planında 3-2-1 kuralını esas alıyoruz: üç kopya, iki farklı ortam, biri ofis dışında.\n\nDetaylar profildeki linkte.\n\n#yedekleme #sunucu",
   "tarih": "2027-01-02"
  },
  {
   "dosya": "film-15-firewall-nobetci.mp4",
   "konu": "Firewall lisansının süresi dolduğunda ne olur",
-  "kapak_ms": 7400,
+  "kapak_ms": 8880,
   "aciklama": "Firewall lisansının süresi dolduğunda cihaz kapanmıyor, kurallar çalışmaya devam ediyor. Ancak tehdit imzaları güncellenmediği için yeni çıkan saldırılar tanınmayabiliyor. Bitiş tarihini yenilemeden birkaç hafta önceye not almak kesinti riskini azaltıyor.\n\nDetaylar profildeki linkte.\n\n#firewall #ağgüvenliği",
   "tarih": "2027-01-03"
  },
@@ -52,7 +52,7 @@
   "tarih": "2027-01-11",
   "dosya": "film-16-iki-laptop.mp4",
   "konu": "Aynı model adıyla gelen iki teklif",
-  "kapak_ms": 7300,
+  "kapak_ms": 8760,
   "aciklama": "Aynı model adıyla gelen iki bilgisayar teklifi aynı ürünü anlatmayabilir. RAM, SSD ve garanti süresi değiştiğinde fiyat da değişiyor. Videodaki değerler örnektir; teklifleri karşılaştırırken üretici parça numarasını istemek yeterli.\n\nDetaylar profildeki linkte.\n\n#kurumsalnotebook #itsatınalma"
  }
 ]

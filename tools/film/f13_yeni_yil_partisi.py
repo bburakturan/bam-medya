@@ -42,4 +42,5 @@ def sahne(c,t):
                 font(c,250);e=c.text_extents(s);c.move_to(-e[4]/2,0);c.text_path(s);c.set_source_rgb(*CK);c.set_line_width(34);c.set_line_join(1);c.stroke_preserve();c.set_source_rgb(*(AM,KR,YESIL,BEYAZ)[i]);c.fill();c.restore()
         konfeti(c,t,5.0,60)
     yazilar(c,t,[(.15,["Ofistekiler","hazır mı?"]),(2.8,["Üç, iki,","bir."]),(5.0,["Yeni yılınız","kutlu olsun."])],10)
-calistir(sahne,10,[5.0],ritim=5,efekt=[(.35,"boing"),(.63,"boing"),(.91,"boing"),(1.19,"boing"),(1.47,"boing"),(2.9,"tik"),(3.6,"tik"),(4.3,"tik"),(4.6,"dus"),(5.0,"pop"),(5.45,"pop"),(5.95,"pop"),(6.7,"pop"),(7.1,"pop")],anlar=[.7,2,3.2,4.6,5.3,6,7.2,8.6,10.2,13])
+calistir(sahne,10,[5.0],ritim=5,efekt=[(.35,"boing"),(.63,"boing"),(.91,"boing"),(1.19,"boing"),(1.47,"boing"),(2.9,"tik"),(3.6,"tik"),(4.3,"tik"),(4.6,"dus"),(5.0,"pop"),(5.45,"pop"),(5.95,"pop"),(6.7,"pop"),(7.1,"pop")],anlar=[.7,2,3.2,4.6,5.3,6,7.2,8.6,10.2,13],
+    ipucu=dict(baslik=["2027'den","dileklerimiz."],madde=["Kesintisiz internet","Dolu piller","Az toplantı, bol kahve"],anlatan=(lambda t:g_sunucu(YESIL,t,1,""),104,290,YESIL,.70,1.0),dinleyen=(lambda t:g_bulut(),130,190,BEYAZ,.44,1.0),renk=(.12,.15,.33)))
