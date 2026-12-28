@@ -127,7 +127,7 @@ def kare(c,t,sahne,e):
     c.set_source_rgb(*BG);c.paint()
     if t<e+.9:c.save();sahne(c,t);c.restore()
     bitis(c,t,e)
-def calistir(sahne,e,vurus,ritim=5,muzik=None,anlar=None):
+def calistir(sahne,e,vurus,ritim=5,efekt=(),anlar=None):
     """python fXX.py still -> still.png | python fXX.py CIKTI.mp4 -> film. vurus: ses vuruşu anları"""
     D=e+4;hedef=sys.argv[1]
     if hedef=="still":
@@ -136,7 +136,7 @@ def calistir(sahne,e,vurus,ritim=5,muzik=None,anlar=None):
         for i,t in enumerate(ts[:10]):
             s,c=surf();kare(c,t,sahne,e);X.save();X.translate(i%5*432,i//5*768);X.scale(.4,.4);X.set_source_surface(s);X.paint();X.restore()
         S.write_to_png("still.png");return
-    import ses;ses.yaz("/tmp/film.wav",D,e,vurus,ritim)
+    import ses;ses.yaz("/tmp/film.wav",D,e,vurus,ritim,efekt)
     p=subprocess.Popen(f"ffmpeg -y -v error -f rawvideo -pix_fmt bgr0 -s {W}x{H} -r {F} -i - -i /tmp/film.wav -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -af loudnorm=I=-15:TP=-1.5 -ar 44100 -c:v libx264 -crf 18 -preset veryfast -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart {hedef}".split(),stdin=subprocess.PIPE)
     s,c=surf()
     for n in range(int(D*F)):kare(c,n/F,sahne,e);s.flush();p.stdin.write(bytes(s.get_data()))
